@@ -228,9 +228,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .key b i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;}
 
 /* details */
-.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px;}
-.detail .shot{aspect-ratio:16/10;}
-.detail .shot img,.detail .shot video{height:100%;object-fit:cover;object-position:top;}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px 16px;margin-top:40px;align-items:start;}
+.detail .shot{aspect-ratio:auto;}
+.detail .shot img,.detail .shot video{height:auto;
 .thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
 .thumbs .shot{aspect-ratio:16/10;}
 .thumbs img{height:100%;object-fit:cover;object-position:top;}
@@ -358,7 +358,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
         <p class="lead"><strong>I led the redesign of Core’s information architecture</strong>, the back office tool behind everything on the Payactiv app.</p>
 
         <div class="stats">
-          <div class="stat"><b>6 → 1</b><span>clicks to reach user lookup</span></div>
           <div class="stat"><b>7 / 7</b><span>stakeholder groups backed the new IA</span></div>
           <div class="stat"><b>30h → 1–2h</b><span><strong>Goal</strong> for new admin onboarding time</span></div>
         </div>
@@ -371,7 +370,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
         </dl>
 
         <div class="shot"><img src="corehome.png" alt="The redesigned Core home, with user lookup and business lookup up front"></div>
-        <p class="cap"><strong>The redesigned Core.</strong> Organized around what admins are trying to do, with support lookups up front.</p>
+        <p class="cap"><strong>The redesigned Core.</strong> Navigation is grouped by what admins are trying to do, from support lookups to operations and configurations.</p>
       </section>
 
       <!-- ══ PROBLEM ══ -->
