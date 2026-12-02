@@ -195,7 +195,13 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 
 /* principles */
 .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:40px;}
-.principle{aspect-ratio:1/1;background:var(--ink);color:#fff;border-radius:16px;padding:32px;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;}
+.principle{background:var(--ink);color:#fff;border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:12px;text-decoration:none;transition:transform .25s ease;}
+.principle:hover{transform:translateY(-3px);}
+.principle .pr-n{font-size:14px;font-weight:600;color:#C9CFE0;margin-bottom:20px;}
+.principle .pr-so{color:#fff;font-size:16px;line-height:1.55;padding-top:14px;margin-top:4px;border-top:1px solid rgba(255,255,255,.18);}
+.principle .pr-so span{display:block;font-size:13px;font-weight:600;color:#C9CFE0;margin-bottom:4px;}
+.principle .pr-link{margin-top:auto;padding-top:12px;font-size:14px;font-weight:600;color:#fff;}
+.case-item{scroll-margin-top:110px;}
 .principle h3{font-size:clamp(26px,2.6vw,36px);font-weight:500;letter-spacing:-.02em;line-height:1.1;}
 .principle p{font-size:16px;line-height:1.55;color:#C9CFE0;}
 
@@ -230,7 +236,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 /* details */
 .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px 16px;margin-top:40px;align-items:start;}
 .detail .shot{aspect-ratio:auto;}
-.detail .shot img,.detail .shot video{height:auto;
+.detail .shot img,.detail .shot video{height:auto;}
 .thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
 .thumbs .shot{aspect-ratio:16/10;}
 .thumbs img{height:100%;object-fit:cover;object-position:top;}
@@ -239,6 +245,45 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .crop{aspect-ratio:16/10;position:relative;border-radius:12px;overflow:hidden;background:#fff;}
 .crop img{position:absolute;width:var(--zoom,128%);max-width:none;left:var(--left,-23%);top:var(--top,-6%);height:auto;object-fit:initial;}
 .opt-pick .shot{outline:2px solid var(--ink);outline-offset:3px;}
+/* status strip */
+.status{margin-top:32px;border:1px solid var(--line);border-radius:16px;background:#fff;padding:20px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;}
+.status-k{font-size:14px;font-weight:600;color:var(--slate);}
+.status-steps{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;color:var(--slate);}
+.status-steps li{display:flex;align-items:center;gap:8px;}
+.status-steps li::before{content:"";width:10px;height:10px;border-radius:50%;border:1.5px solid #C3C8D4;background:#fff;flex-shrink:0;}
+.status-steps li.done{color:var(--ink);}
+.status-steps li.done::before{background:var(--ink);border-color:var(--ink);}
+.status-steps li.now{color:var(--ink);font-weight:500;}
+.status-steps li.now::before{border:2.5px solid var(--ink);}
+.status-note{flex-basis:100%;font-size:14px;line-height:1.6;color:var(--slate);padding-top:12px;border-top:1px solid var(--line);}
+/* draft-mode diagram */
+.draft-compare{display:grid;grid-template-columns:1fr auto 1.25fr;gap:12px;align-items:stretch;margin-top:12px;}
+.draft-col{border-radius:16px;padding:24px 28px;display:flex;flex-direction:column;gap:10px;}
+.draft-col.before{background:var(--mist);}
+.draft-col.after{background:#fff;border:2px solid var(--ink);}
+.draft-head{display:flex;justify-content:space-between;align-items:center;}
+.draft-pill{font-size:12.5px;font-weight:600;border:1.5px dashed var(--ink);border-radius:999px;padding:4px 12px;}
+.draft-row{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;background:#fff;border-radius:10px;padding:12px 16px;font-size:15px;}
+.draft-col.after .draft-row{background:var(--mist);grid-template-columns:1fr auto;}
+.draft-row span{color:var(--ink);}
+.draft-row .blank{width:88px;height:24px;border:1.5px dashed #C3C8D4;border-radius:6px;}
+.draft-row b{font-weight:600;justify-self:end;}
+.draft-row em{grid-column:1/-1;font-style:normal;font-size:12.5px;font-weight:600;color:var(--slate);}
+.draft-row.changed{background:#fff;border:2px solid var(--ink);padding:10px 14px;}
+.draft-row.changed em{color:var(--ink);}
+.draft-note{font-size:15px;line-height:1.55;color:var(--slate);margin-top:4px;}
+@media(max-width:900px){.draft-compare{grid-template-columns:1fr;}.draft-compare .chev{transform:rotate(90deg);}}
+/* layout tabs */
+.opt-tablist{display:flex;flex-wrap:wrap;gap:28px;margin-bottom:24px;border-bottom:1px solid var(--line);}
+.opt-tab{font:inherit;font-size:16px;font-weight:500;color:var(--slate);background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:10px 0 12px;cursor:pointer;transition:color .2s,border-color .2s;}
+.opt-tab:hover{color:var(--ink);border-bottom-color:#C3C8D4;}
+.opt-tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink);}
+.opt-tab:focus-visible{outline:2px solid var(--cobalt);outline-offset:4px;border-radius:4px;}
+/* research methods: static, so it shouldn't look clickable */
+.methods{list-style:none;display:flex;flex-wrap:wrap;gap:6px 0;margin:16px 0 24px;font-size:16px;line-height:1.6;color:var(--slate);}
+.methods li:not(:last-child)::after{content:"·";margin:0 12px;color:#A3A9B8;}
+.methods b{color:var(--ink);font-weight:500;}
+.opt-panel .cap{font-size:16px;margin-top:14px;}
 /* next */
 .tracker{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:40px 0 0;}
 .trk-top{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
@@ -353,13 +398,23 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 
       <!-- ══ OVERVIEW ══ -->
       <section id="overview" class="cs-section">
-        <p class="meta-line">Payactiv Core · Product Designer · Ongoing</p>
-        <h1 class="h1">Redesigning Payactiv’s back office so new admins can learn it in hours, not weeks</h1>
+        <p class="meta-line">Payactiv Core · Product Designer · In development</p>
+        <h1 class="h1">Redesigning Payactiv’s back office so new admins can learn it in hours, not days</h1>
         <p class="lead"><strong>I led the redesign of Core’s information architecture</strong>, the back office tool behind everything on the Payactiv app.</p>
 
         <div class="stats">
           <div class="stat"><b>7 / 7</b><span>stakeholder groups backed the new IA</span></div>
-          <div class="stat"><b>30h → 1–2h</b><span><strong>Goal</strong> for new admin onboarding time</span></div>
+          <div class="stat"><b>30h → 1–2h</b><span><strong>Goal</strong> for new admin onboarding time. Once it ships, we’ll measure it against the old Core.</span></div>
+        </div>
+
+        <div class="status" aria-label="Project status">
+          <p class="status-k">Where it stands</p>
+          <ol class="status-steps">
+            <li class="done">IA and framework designed</li>
+            <li class="now">Pages in development</li>
+            <li>Usability testing next</li>
+          </ol>
+          <p class="status-note">A snapshot of work in progress through November 2026. It hasn’t been tested with new admins yet, and some details are generalized.</p>
         </div>
 
         <dl class="meta">
@@ -405,9 +460,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
         <p class="cap"><strong>The current Core.</strong> Hard to use unless you already know exactly where a task lives.</p>
 
         <h3 class="h3 mt-56">What I learned from 4 admins across every group</h3>
-        <div class="chips">
-          <span class="chip strong">4 admins: support, configuration, operations, administration</span><span class="chip">Stakeholder meetings</span><span class="chip">Competitive research</span><span class="chip">Requirements analysis</span>
-        </div>
+        <ul class="methods" aria-label="Research methods">
+          <li><b>4 admin interviews</b> across support, configuration, operations, and administration</li><li>Stakeholder meetings</li><li>Competitive research</li><li>Requirements analysis</li>
+        </ul>
         <div class="ink-block moment">
           <p class="k">A moment that stuck with me</p>
           <p>Admins knew exactly how to get to what they needed. But when I asked a slight variation of a task, the kind that will come up with the new app product we’re launching, they hesitated and didn’t know what to do.</p>
@@ -438,10 +493,10 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
           </div>
           <div class="sol">
             <div><p class="num">02</p><h3>Product at the center</h3><p>Every task starts by choosing a product, so admins only see what applies to it.</p></div>
-            <div class="center-grid" role="img" aria-label="Configure a partner: partner, then product, then settings. Check product health: health type, then product, then results. Product is always in the middle.">
+            <div class="center-grid" role="img" aria-label="Configure a partner: partner, then product, then settings. Look up a user or business: user or business, then their products, then results. Product is always in the middle.">
               <span class="spacer"></span><span></span><span class="toplabel">Always in the middle</span><span></span>
               <span class="rowlabel">Configure a partner</span><span class="cell">Partner</span><span class="cell prod">Product</span><span class="cell">Settings</span>
-              <span class="rowlabel">Check product health</span><span class="cell">Health type</span><span class="cell prod">Product</span><span class="cell">Results</span>
+              <span class="rowlabel">Look up a user or business</span><span class="cell">User or business</span><span class="cell prod">Their products</span><span class="cell">Results</span>
             </div>
           </div>
         </div>
@@ -455,6 +510,24 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
           <span class="chev" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7 4l6 6-6 6"/></svg></span>
           <div class="review-a"><p class="small-label">What I changed</p><p>Businesses can change anything their partner sets. So setup now starts in draft mode, shows which values are pre-filled from the partner, and makes clear which ones an admin can change for that business.</p></div>
         </div>
+        <div class="draft-compare" role="img" aria-label="Before: setting up a product for a business was a full setup process, with every value entered by hand. After: setup starts in draft, with values pre-filled from the partner, and the admin only changes what's different for that business.">
+          <div class="draft-col before" aria-hidden="true">
+            <p class="small-label">Before: a full setup process</p>
+            <div class="draft-row"><span>Access percentage</span><span class="blank"></span></div>
+            <div class="draft-row"><span>Transaction fee</span><span class="blank"></span></div>
+            <div class="draft-row"><span>Transaction limit</span><span class="blank"></span></div>
+            <p class="draft-note">Every value entered by hand, even ones the partner already set.</p>
+          </div>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7 4l6 6-6 6"/></svg></span>
+          <div class="draft-col after" aria-hidden="true">
+            <div class="draft-head"><p class="small-label" style="color:var(--ink)">After: starts in draft</p><span class="draft-pill">Draft</span></div>
+            <div class="draft-row"><span>Access percentage</span><b>50%</b><em>From partner</em></div>
+            <div class="draft-row changed"><span>Transaction fee</span><b>$3.00</b><em>Changed for this business</em></div>
+            <div class="draft-row"><span>Transaction limit</span><b>No limit</b><em>From partner</em></div>
+            <p class="draft-note">Partner values are already filled in. The admin only changes what’s different for this business, before anything goes live.</p>
+          </div>
+        </div>
+        <p class="cap">Simplified diagram. Values are illustrative.</p>
       </section>
 
       <!-- ══ PROCESS ══ -->
@@ -466,11 +539,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
           <div class="step">
             <p class="when">First<span>Getting up to speed</span></p>
             <div>
-              <p class="p">I used ChatGPT to get up to speed on fintech concepts, so I could bring better questions to my team. When I hit something unfamiliar, I had it break the concept down, then talked it through with my PM and team to make sure I had it right.</p>
-              <div class="pair mt-24">
-                <div><div class="shot"><img src="ai-explanation.png" alt="ChatGPT explaining how Payactiv's configuration hierarchy works"></div><p class="cap">Breaking down the configuration hierarchy.</p></div>
-                <div><div class="shot"><img src="pressure-test.png" alt="ChatGPT critiquing the side panel versus detail page decision"></div><p class="cap">Pressure-testing side panel vs. full page.</p></div>
-              </div>
+              <p class="p">I was new to fintech, so I spent my first weeks learning the domain and bringing questions to my team. When I hit something unfamiliar, I talked it through with my PM and team to make sure I had it right.</p>
             </div>
           </div>
 
@@ -515,11 +584,12 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
       <!-- ══ PRINCIPLES ══ -->
       <section id="principles" class="cs-section">
         <p class="label">Design principles</p>
-        <h2 class="h2">I used AI to explore ideas, and design fundamentals to make decisions.</h2>
+        <h2 class="h2">Three principles every design decision had to pass.</h2>
+        <p class="p">Core is dense, it moves money, and it keeps growing. So before any screen moved forward, I checked it against these three.</p>
         <div class="principles">
-          <div class="principle"><h3>Chunking</h3><p>Breaking a dense system into pieces admins can take in at a glance.</p></div>
-          <div class="principle"><h3>Preventing errors</h3><p>Catching mistakes before they move money.</p></div>
-          <div class="principle"><h3>Designing to scale</h3><p>Building patterns that hold up as Core grows.</p></div>
+          <a class="principle" href="#case-support"><p class="pr-n">01</p><h3>Chunking</h3><p>Break a dense system into pieces admins can take in at a glance.</p><p class="pr-so"><span>So</span>support is split into user lookup and business lookup, right at the front.</p><span class="pr-link">See it in action ↓</span></a>
+          <a class="principle" href="#case-state"><p class="pr-n">02</p><h3>Designing to scale</h3><p>Every pattern has to hold up as Core adds states, partners, and products.</p><p class="pr-so"><span>So</span>new states don’t add new pages, and every page shares one framework.</p><span class="pr-link">See it in action ↓</span></a>
+          <a class="principle" href="#case-errors"><p class="pr-n">03</p><h3>Preventing errors</h3><p>Catch mistakes before they move money.</p><p class="pr-so"><span>So</span>admins see the new value next to the saved one before anything goes live.</p><span class="pr-link">See it in action ↓</span></a>
         </div>
       </section>
 
@@ -528,7 +598,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
         <p class="label">How it played out</p>
         <h2 class="h2">The two ideas, applied to real admin work.</h2>
 
-        <div class="case-item">
+        <div class="case-item" id="case-support">
           <h3 class="h3">Support is time-sensitive, so lookup comes first.</h3>
           <p class="p">Support specialists are helping someone in real time. I split support into user lookup and business lookup and put both at the front of Core.</p>
           <div class="case-grid">
@@ -540,31 +610,41 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
           </div>
         </div>
 
-        <div class="case-item">
-          <h3 class="h3">One home for partner configurations.</h3>
-          <p class="p">Partner configurations are where an admin sets up the values every business under a partner inherits. Before, each partner had its own spot in the side nav, which got really clunky. Since it’s usually one person making all of these changes, I gave them one dedicated section.</p>
+        <div class="case-item" id="case-state">
+          <h3 class="h3">One home for state requirements.</h3>
+          <p class="p">State requirements are the rules each state sets for products like EWA and Paycard, and they always win over every other setting. Before, each state had its own page, which got really clunky. So I gave them one dedicated section.</p>
           <div class="case-grid">
-            <div class="nav-compare" role="img" aria-label="Before: every partner had its own item in the side nav. After: one Partner configurations section where admins pick a partner, then a product.">
-              <div class="navcol before"><p class="small-label">Before: a nav item per partner</p><span class="it">Partner A</span><span class="it">Partner B</span><span class="it">Partner C</span><span class="it">Partner D</span><span class="it">…and many more</span></div>
-              <div class="navcol after"><p class="small-label" style="color:var(--ink)">After: one section</p><span class="it on">Partner configurations</span><span class="it sub">Pick a partner</span><span class="it sub">Pick a product</span><span class="it sub">Set up values</span><p>Built on one page framework, so admins learn it once.</p></div>
+            <div class="nav-compare" role="img" aria-label="Before: every state had its own page. After: one State requirements section where admins pick a product, then a state.">
+              <div class="navcol before"><p class="small-label">Before: a page per state</p><span class="it">California</span><span class="it">Connecticut</span><span class="it">Nevada</span><span class="it">New York</span><span class="it">…and many more</span></div>
+              <div class="navcol after"><p class="small-label" style="color:var(--ink)">After: one section</p><span class="it on">State requirements</span><span class="it sub">Pick a product</span><span class="it sub">Pick a state</span><span class="it sub">Manage requirements</span><p>Built on one page framework, so admins learn it once.</p></div>
             </div>
-            <div class="why"><small>Principle</small><b>Designing to scale</b><span>New partners don’t add new nav items.</span></div>
+            <div class="why"><small>Principle</small><b>Designing to scale</b><span>New states don’t add new pages.</span></div>
           </div>
 
-          <p class="small-label mt-40" style="margin-bottom:14px">Three layouts I explored for each partner's settings</p>
-          <div class="thumbs">
-            <div class="opt-pick"><div class="shot crop"><img src="Card-based.png" alt="Card-based layout separating EWA and Paycard"></div><p class="cap"><strong>Cards (chosen):</strong> easy to compare and discover.</p></div>
-            <div><div class="shot crop"><img src="State-table.png" alt="State-level table comparing requirements across states"></div><p class="cap"><strong>State table:</strong> good for comparing, but adds a step.</p></div>
-            <div><div class="shot crop"><img src="Requirement-table.png" alt="Requirement-level table with direct access to requirements"></div><p class="cap"><strong>Requirement table:</strong> direct, but too dense too early.</p></div>
+          <p class="small-label mt-40" style="margin-bottom:14px">Three layouts I explored</p>
+          <div class="opt-tabs" id="optTabs">
+            <div class="opt-tablist" role="tablist" aria-label="Layouts I explored">
+              <button class="opt-tab" role="tab" type="button" id="optTab0" aria-controls="optPanel0" aria-selected="true">Cards (chosen)</button>
+              <button class="opt-tab" role="tab" type="button" id="optTab1" aria-controls="optPanel1" aria-selected="false" tabindex="-1">State table</button>
+              <button class="opt-tab" role="tab" type="button" id="optTab2" aria-controls="optPanel2" aria-selected="false" tabindex="-1">Requirement table</button>
+            </div>
+            <div class="opt-panel" role="tabpanel" id="optPanel0" aria-labelledby="optTab0">
+              <div class="shot"><img src="Card-based.png" alt="Card-based layout with a card for each product, EWA and Paycard"></div>
+              <p class="cap"><strong>Starts with the product, then goes to the state.</strong> Each product, like EWA or Paycard, gets its own card.</p>
+            </div>
+            <div class="opt-panel" role="tabpanel" id="optPanel1" aria-labelledby="optTab1" hidden>
+              <div class="shot"><img src="State-table.png" alt="State-level table showing every state up front"></div>
+              <p class="cap"><strong>Shows every state up front.</strong> Good for comparing states, but admins have to dig for the product they’re working on.</p>
+            </div>
+            <div class="opt-panel" role="tabpanel" id="optPanel2" aria-labelledby="optTab2" hidden>
+              <div class="shot"><img src="Requirement-table.png" alt="Requirement-level table listing every requirement"></div>
+              <p class="cap"><strong>Lists every requirement,</strong> whether it applies to one state or many. Direct, but it doesn’t scale as requirements grow.</p>
+            </div>
           </div>
-          <p class="p mt-24">I went with cards. Each product, like EWA and Paycard, gets its own card, so admins can compare them at a glance and find what they need without digging.</p>
-
-          <div class="shot mt-24">
-            <img src="framework.png" alt="Partner configuration page built on the page framework, with breadcrumbs, title, tabs, table, status pills, filters, and side panel">
-          </div>
+          <p class="p mt-24">In informal interviews with stakeholders and the admins who use Core, I learned they manage requirements for <strong>one product at a time.</strong> So I went with cards, because they start with the product. I used the same product-first approach across the rest of Core.</p>
         </div>
 
-        <div class="case-item">
+        <div class="case-item" id="case-errors">
           <h3 class="h3">Confirming changes before they move money.</h3>
           <p class="p">Admins see the new value next to the saved one, with the scope of the override, before anything goes live.</p>
           <div class="case-grid">
@@ -575,7 +655,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
                   <img src="Hero visual.png" alt="Editing a state override in a side drawer">
                 </video>
               </div>
-              <p class="cap">Editing a state override in a side drawer, without losing your place. I prototyped the motion with ChatGPT from my specs.</p>
+              <p class="cap">Editing a state override in a side drawer, without losing your place.</p>
             </div>
             <div class="why"><small>Principle</small><b>Preventing errors</b><span>Mistakes get caught before they reach employees.</span></div>
           </div>
@@ -613,7 +693,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
           <p>I came in with a few configuration stories, but the real work was underneath them. Once the foundation was right, every page after it, from support lookups to partner configurations, had an obvious place to go.</p>
         </div>
 
-        <p class="scope">Scope note: this case study is a snapshot of ongoing work through November 2026. Some product details have been generalized to protect confidential information.</p>
       </section>
     </main>
 
@@ -648,6 +727,29 @@ function toggleMobileMenu(){
 })();
 </script>
 
+<script>
+/* layout tabs */
+(function(){
+  var root=document.getElementById('optTabs'); if(!root) return;
+  var tabs=[].slice.call(root.querySelectorAll('.opt-tab'));
+  function select(t){
+    tabs.forEach(function(o){
+      var on=o===t;
+      o.setAttribute('aria-selected',on?'true':'false');
+      o.tabIndex=on?0:-1;
+      document.getElementById(o.getAttribute('aria-controls')).hidden=!on;
+    });
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){select(t);});
+    t.addEventListener('keydown',function(e){
+      var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
+      if(!d) return;
+      var n=tabs[(i+d+tabs.length)%tabs.length]; select(n); n.focus(); e.preventDefault();
+    });
+  });
+})();
+</script>
 <script>
 /* lightbox for images (now includes the layout thumbnails) */
 (function(){
