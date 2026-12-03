@@ -38,24 +38,7 @@ img,video{max-width:100%;display:block;}
 .meta-line{display:block;}
 .hero-meta .at{color:#1B1B1B;font-weight:500;}
 
-/* HOVER BUBBLE */
-.bubble-wrap{position:relative;display:inline-block;}
-.hover-bubble{
-  position:absolute;z-index:999;
-  background:#E8E4F5;color:#2F2F2F;
-  font-family:"DM Sans",sans-serif;font-size:14px;
-  letter-spacing:.025em;font-weight:400;white-space:nowrap;
-  padding:9px 18px;border-radius:24px;opacity:0;
-  pointer-events:none;box-shadow:0 10px 24px rgba(0,0,0,.08);
-  transition:opacity .25s ease,transform .25s ease;
-}
-.bubble-name{
-  left:50%;bottom:calc(100% + 14px);
-  transform:translateX(-50%) translateY(8px) scale(.98);
-}
-.hero-headline:hover .bubble-name{
-  opacity:1;transform:translateX(-50%) translateY(0) scale(1);
-}
+
 
 /* GRID — drawn by JS as an SVG */
 .hero-grid-svg{position:absolute;inset:0;z-index:0;pointer-events:none;}
@@ -182,7 +165,7 @@ div.work-card{cursor:default;}
   .work-sub{color:#8A8577;}
 }
 @media(max-width:900px){
-  .hero-grid-svg,.stamp-grid-layer,.hover-bubble{display:none;}
+  .hero-grid-svg,.stamp-grid-layer,.explore-hint{display:none;}
 }
 @media(max-width:640px){
   .hero{min-height:100vh;padding:100px 24px 90px;align-items:flex-start;}
@@ -267,6 +250,18 @@ div.work-card{cursor:default;}
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important;}
 }
+
+.explore-hint {
+  font-size: 14px;
+  color: #9a9a9a;
+  margin: 12px 0 0;
+  letter-spacing: 0.01em;
+  transition: opacity 0.6s ease;
+}
+.explore-hint.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
 </style>
 <link rel="stylesheet" href="play.css">
 <link rel="stylesheet" href="footer.css">
@@ -275,7 +270,7 @@ div.work-card{cursor:default;}
 
 <header class="hero">
   <div class="hero-copy">
-    <h1 class="hero-headline bubble-wrap">
+    <h1 class="hero-headline">
       <span class="hero-line">dear reader, </span>
       <span class="hero-line">i'm navyaa vemuri. i design easy decisions for hard moments</span>
     </h1>
@@ -866,6 +861,21 @@ document.querySelectorAll(".work-card").forEach(card => {
     clearTimeout(rt);
     rt = setTimeout(layout, 150);
   });
+})();
+</script>
+  <script>
+(function () {
+  var hint = document.getElementById('exploreHint');
+  var hero = document.querySelector('.hero');
+  if (!hint || !hero) return;
+
+  var hide = function (e) {
+    if (e.target.closest && e.target.closest('.stamp-grid-item')) {
+      hint.classList.add('is-hidden');
+    }
+  };
+  hero.addEventListener('pointerover', hide);
+  hero.addEventListener('click', hide);
 })();
 </script>
 
